@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wikipedia Reader Mode</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="hero">
+        <img class="hero__logo" src="icons/logo.svg" alt="">
+        <div>
+          <p class="hero__eyebrow">Distraction-free reading</p>
+          <h1>Wikipedia Reader</h1>
+        </div>
+      </header>
+
+      <button id="toggle-reader" class="primary-button" type="button">Toggle reader mode</button>
+      <p id="page-status" class="page-status">Loading current tab…</p>
+
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Layout</h2>
+          <button id="reset-settings" class="ghost-button" type="button">Reset</button>
+        </div>
+
+        <label class="range-field">
+          <span>Text size</span>
+          <output id="font-scale-value" for="font-scale">100%</output>
+          <input id="font-scale" type="range" min="0.84" max="1.48" step="0.08">
+        </label>
+
+        <label class="range-field">
+          <span>Line height</span>
+          <output id="line-height-value" for="line-height-scale">100%</output>
+          <input id="line-height-scale" type="range" min="0.9" max="1.2" step="0.05">
+        </label>
+
+        <label class="range-field">
+          <span>Text width</span>
+          <output id="width-scale-value" for="width-scale">100%</output>
+          <input id="width-scale" type="range" min="0.88" max="1.52" step="0.08">
+        </label>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Theme</h2>
+        </div>
+
+        <div class="theme-picker" role="radiogroup" aria-label="Theme">
+          <label class="theme-chip theme-chip--system">
+            <input type="radio" name="theme" value="system">
+            <span>System</span>
+          </label>
+          <label class="theme-chip theme-chip--paper">
+            <input type="radio" name="theme" value="paper">
+            <span>Paper</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Reading options</h2>
+        </div>
+
+        <label class="toggle-row">
+          <span>Use serif font</span>
+          <input id="serif-font" type="checkbox">
+        </label>
+
+        <label class="toggle-row">
+          <span>Hide media blocks</span>
+          <input id="hide-media" type="checkbox">
+        </label>
+
+        <label class="toggle-row">
+          <span>Hide references</span>
+          <input id="hide-references" type="checkbox">
+        </label>
+
+        <label class="toggle-row">
+          <span>Justify paragraphs</span>
+          <input id="justify-text" type="checkbox">
+        </label>
+      </section>
+
+      <section class="shortcut-card">
+        <p>Chrome shortcuts</p>
+        <ul>
+          <li><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Y</kbd> toggle reader mode</li>
+          <li><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>.</kbd> larger text</li>
+          <li><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>,</kbd> smaller text</li>
+          <li><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>S</kbd> toggle serif font</li>
+        </ul>
+        <p>In reader mode: <kbd>←</kbd> narrower, <kbd>→</kbd> wider, <kbd>M</kbd> media, <kbd>0</kbd> reset.</p>
+      </section>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
