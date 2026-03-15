@@ -2,6 +2,8 @@
 
 Chrome extension Manifest V3 that toggles a distraction-free reading mode on desktop Wikipedia pages.
 
+![banner](./public/image.png)
+
 ## Load the extension
 
 1. Open `chrome://extensions`.
